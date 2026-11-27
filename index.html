@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>안양소방서 석수 3팀 칭찬합시다</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      background-color: #f4f6f9;
+      margin: 0;
+      padding: 16px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      box-sizing: border-box;
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 24px 20px;
+      max-width: 400px;
+      width: 100%;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    }
+    .badge {
+      display: inline-block;
+      background: #ffe8e8;
+      color: #d93025;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 5px 10px;
+      border-radius: 20px;
+      margin-bottom: 8px;
+    }
+    h1 {
+      font-size: 19px;
+      color: #111;
+      margin: 0 0 6px 0;
+    }
+    .sub {
+      font-size: 13px;
+      color: #666;
+      margin-bottom: 18px;
+      line-height: 1.4;
+    }
+    .choice-btn {
+      display: block;
+      width: 100%;
+      background: #fff5f5;
+      border: 1.5px solid #e53935;
+      color: #c62828;
+      border-radius: 12px;
+      padding: 14px 15px;
+      font-size: 14px;
+      font-weight: 700;
+      text-align: left;
+      margin-bottom: 10px;
+      cursor: pointer;
+      line-height: 1.4;
+    }
+    .choice-btn span {
+      display: block;
+      font-size: 12px;
+      font-weight: 400;
+      color: #333;
+      margin-top: 4px;
+    }
+    .choice-btn:active {
+      background: #ffe3e3;
+    }
+    .guide-box {
+      background: #f8f9fa;
+      border-radius: 10px;
+      padding: 14px;
+      margin-top: 16px;
+      font-size: 13px;
+      color: #333;
+      line-height: 1.65;
+    }
+    .guide-title {
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #111;
+    }
+    .highlight {
+      color: #d93025;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <div style="text-align: center;">
+    <div class="badge">🚒 안양소방서 석수119안전센터 3팀</div>
+    <h1>원하는 문구를 눌러주세요!</h1>
+    <div class="sub">버튼을 누르면 <strong>문구가 자동 복사</strong>되며<br>소방서 칭찬 게시판으로 바로 이동합니다.</div>
+  </div>
+
+  <button class="choice-btn" onclick="selectAndGo(0)">
+    ① 오늘 합동소방훈련·교육 감사 (추천)
+    <span>"오늘 진행된 소방훈련에서 알기 쉽고 친절하게 지도해주신 안양소방서 석수 3팀 대원분들께 감사드립니다."</span>
+  </button>
+
+  <button class="choice-btn" onclick="selectAndGo(1)">
+    ② 현장 출동·민원 도움 감사
+    <span>"신속하고 친절하게 대응해주신 안양소방서 석수 3팀 직원분들 덕분에 큰 도움이 되었습니다. 감사합니다."</span>
+  </button>
+
+  <button class="choice-btn" onclick="selectAndGo(2)">
+    ③ 석수 3팀 대원분들 응원
+    <span>"시민의 안전을 위해 항상 애쓰시는 안양소방서 석수 3팀 대원분들을 진심으로 응원합니다!"</span>
+  </button>
+
+  <div class="guide-box">
+    <div class="guide-title">📌 이동 후 10초 입력 방법 (필수항목만)</div>
+    • <strong>비밀번호:</strong> 글 수정용 임시번호 입력 (예: <span class="highlight">1234</span>)<br>
+    • <strong>관할소방서:</strong> 반드시 <span class="highlight">[안양소방서]</span> 선택<br>
+    • <strong>공개여부:</strong> <span class="highlight">[공개]</span> 체크<br>
+    • <strong>내용:</strong> 빈칸 길게 눌러 <span class="highlight">[붙여넣기]</span> 후 등록 끝!
+  </div>
+</div>
+
+<script>
+  const messages = [
+    "오늘 진행된 합동소방훈련에서 알기 쉽고 친절하게 지도해주신 안양소방서 석수 3팀 대원분들께 진심으로 감사드립니다. 실제 상황에 큰 도움이 될 것 같습니다. 항상 안전하세요!",
+    "위급하고 어려운 상황에서 신속하고 친절하게 대응해주신 안양소방서 석수 3팀 대원분들께 깊이 감사드립니다. 노고에 진심으로 감사드리며 항상 응원하겠습니다.",
+    "시민의 생명과 안전을 위해 불철주야 고생하시는 안양소방서 석수 3팀 모든 대원분을 진심으로 응원합니다! 항상 건강하고 안전하게 근무하시길 바랍니다."
+  ];
+
+  // 안양소방서(경기도소방재난본부) 칭찬합시다 게시판 주소
+  const targetUrl = "https://119.gg.go.kr/anyang/";
+
+  function selectAndGo(index) {
+    const text = messages[index];
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(() => {
+        alert("문구가 복사되었습니다!\n이동 후 본인인증 뒤 내용 칸에 '붙여넣기' 해주세요.");
+        window.location.href = targetUrl;
+      }).catch(() => fallbackCopy(text));
+    } else {
+      fallbackCopy(text);
+    }
+  }
+
+  function fallbackCopy(text) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    document.body.removeChild(ta);
+    alert("문구가 복사되었습니다!\n이동 후 본인인증 뒤 내용 칸에 '붙여넣기' 해주세요.");
+    window.location.href = targetUrl;
+  }
+</script>
+
+</body>
+</html>
